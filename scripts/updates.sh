@@ -141,8 +141,8 @@ PY
   echo "3c/4 Healing tunnel orphans (if any)..."
   PYTHONPATH=helm/backend python3 -m app.tunnel_heal || true
 
-  echo "4/4 Waiting up to 90s for ${svc} to come back healthy..."
-  for _ in $(seq 1 18); do
+  echo "4/4 Waiting up to 300s for ${svc} to come back healthy..."
+  for _ in $(seq 1 60); do
     state=$(docker inspect --format '{{.State.Health.Status}}' "kine-${svc}" 2>/dev/null || echo "none")
     [[ "$state" == "healthy" ]] && { echo "OK: ${svc} healthy on the new image"; exit 0; }
     [[ "$state" == "none" ]] && {
